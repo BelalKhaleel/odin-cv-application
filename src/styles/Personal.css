@@ -1,0 +1,10 @@
+.wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
