@@ -30,11 +30,11 @@ export default function Experience() {
   return (
     <div>
       <h2>Experience</h2>
-      <dl className="experience">
+      <div className="experience">
         {experience.map((exp) => (
-          <ul key={exp.id}>
-            <li>
+          <div key={exp.id}>
               {isEditing ? (
+                <>
                 <CustomInput
                   label="Company:"
                   id="company"
@@ -44,13 +44,6 @@ export default function Experience() {
                     handleChange(exp.id, e.target.name, e.target.value)
                   }
                 />
-              ) : (
-                <div>
-                  <dt>Company: </dt>
-                  <dd>{exp.company}</dd>
-                </div>
-              )}
-              {isEditing ? (
                 <CustomInput
                   label="Position:"
                   id="position"
@@ -60,13 +53,6 @@ export default function Experience() {
                     handleChange(exp.id, e.target.name, e.target.value)
                   }
                 />
-              ) : (
-                <div>
-                  <dt>Position: </dt>
-                  <dd>{exp.position}</dd>
-                </div>
-              )}
-              {isEditing ? (
                 <div>
                   <label htmlFor="main_responsibilities">
                     Main responsibilities:{" "}
@@ -80,13 +66,6 @@ export default function Experience() {
                     }
                   ></textarea>
                 </div>
-              ) : (
-                <div>
-                  <dt style={{minWidth: 'fit-content'}}>Main responsibilities: </dt>
-                  <dd>{exp.main_responsibilities}</dd>
-                </div>
-              )}
-              {isEditing ? (
                 <CustomInput
                   label="Start date:"
                   id="start_date"
@@ -97,34 +76,46 @@ export default function Experience() {
                     handleChange(exp.id, e.target.name, e.target.value)
                   }
                 />
+                  <CustomInput
+                    label="End date:"
+                    id="end_date"
+                    name="end_date"
+                    value={exp.end_date}
+                    type="tel"
+                    onChange={(e) =>
+                      handleChange(exp.id, e.target.name, e.target.value)
+                    }
+                  />
+                </>
               ) : (
-                <div>
-                  <dt>Start date: </dt>
-                  <dd>{exp.start_date}</dd>
-                </div>
+                <dl>
+                  <div>
+                    <dt>Company: </dt>
+                    <dd>{exp.company}</dd>
+                  </div>
+                  <div>
+                    <dt>Position: </dt>
+                    <dd>{exp.position}</dd>
+                  </div>
+                  <div>
+                    <dt style={{minWidth: 'fit-content'}}>Main responsibilities: </dt>
+                    <dd>{exp.main_responsibilities}</dd>
+                  </div>
+                  <div>
+                    <dt>Start date: </dt>
+                    <dd>{exp.start_date}</dd>
+                  </div>
+                  <div>
+                    <dt>End date: </dt>
+                    <dd>{exp.end_date}</dd>
+                  </div>
+                </dl>
+
               )}
-              {isEditing ? (
-                <CustomInput
-                  label="End date:"
-                  id="end_date"
-                  name="end_date"
-                  value={exp.end_date}
-                  type="tel"
-                  onChange={(e) =>
-                    handleChange(exp.id, e.target.name, e.target.value)
-                  }
-                />
-              ) : (
-                <div>
-                  <dt>End date: </dt>
-                  <dd>{exp.end_date}</dd>
-                </div>
-              )}
-            </li>
-          </ul>
+            </div>
         ))}
         <EditSubmitButton isEditing={isEditing} onClick={handleClick} />
-      </dl>
+      </div>
     </div>
   );
     

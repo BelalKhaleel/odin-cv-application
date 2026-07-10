@@ -20,52 +20,50 @@ export default function Personal() {
   return (
     <div>
       <h2>Personal Information</h2>
-      <dl className="personal-details">
+      <div className="personal-details">
         {isEditing ? (
-          <CustomInput
-            label="Name:"
-            id="name"
-            name="name"
-            value={generalInfo.name}
-            onChange={handleChange}
-          />
+          <>
+            <CustomInput
+              label="Name:"
+              id="name"
+              name="name"
+              value={generalInfo.name}
+              onChange={handleChange}
+            />
+            <CustomInput
+              label="Email:"
+              id="email"
+              name="email"
+              value={generalInfo.email}
+              type="email"
+              onChange={handleChange}
+            />
+            <CustomInput
+              label="Phone:"
+              id="phone"
+              name="phone"
+              value={generalInfo.phone}
+              type="tel"
+              onChange={handleChange}
+            />
+          </>
         ) : (
-          <div>
-            <dt>Name: </dt>
-            <dd>{generalInfo.name}</dd>
-          </div>
+          <dl>
+            <div>
+              <dt>Name: </dt>
+              <dd>{generalInfo.name}</dd>
+            </div>
+            <div>
+              <dt>Email: </dt>
+              <dd>{generalInfo.email}</dd>
+            </div>
+            <div>
+              <dt>Phone: </dt>
+              <dd>{generalInfo.phone}</dd>
+            </div>
+          </dl>
         )}
-        {isEditing ? (
-          <CustomInput
-            label="Email:"
-            id="email"
-            name="email"
-            value={generalInfo.email}
-            type="email"
-            onChange={handleChange}
-          />
-        ) : (
-          <div>
-            <dt>Email: </dt>
-            <dd>{generalInfo.email}</dd>
-          </div>
-        )}
-        {isEditing ? (
-          <CustomInput
-            label="Phone:"
-            id="phone"
-            name="phone"
-            value={generalInfo.phone}
-            type="tel"
-            onChange={handleChange}
-          />
-        ) : (
-          <div>
-            <dt>Phone: </dt>
-            <dd>{generalInfo.phone}</dd>
-          </div>
-        )}
-      </dl>
+      </div>
       <EditSubmitButton isEditing={isEditing} onClick={handleClick} />
     </div>
   );

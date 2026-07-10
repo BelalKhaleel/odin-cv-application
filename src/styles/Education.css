@@ -1,11 +1,15 @@
-ul {
-  list-style-type: none;
-  padding-inline-start: 0;
-  margin-bottom: 1em;
-}
-
-li {
+.education {
   display: flex;
   flex-direction: column;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  gap: 1rem;
+}
+
+.button-container {
+  display: flex;
   gap: 1rem;
 }
