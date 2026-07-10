@@ -221,3 +221,16 @@ Add the correct display in Chrome and Safari.
 summary {
 	display: list-item;
 }
+
+dl div {
+	display: flex;
+	gap: 0.5rem;
+}
+
+dt {
+	font-weight: bold;
+}
+
+dd {
+	margin-inline-start: 0;
+}

@@ -1,3 +1,5 @@
+import '../styles/CustomInput.css'
+
 export default function CustomInput({ label, id, name, value, type='text', onChange}) {
   return (
     <div>

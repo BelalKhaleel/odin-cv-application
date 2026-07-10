@@ -20,7 +20,7 @@ export default function Personal() {
   return (
     <div className="wrapper">
       <h2>Personal Information</h2>
-      <fieldset className="personal-details">
+      <dl className="personal-details">
         {isEditing ? (
           <CustomInput
             label="Name:"
@@ -30,7 +30,10 @@ export default function Personal() {
             onChange={handleChange}
           />
         ) : (
-          <span>Name: {generalInfo.name}</span>
+          <div>
+            <dt>Name: </dt>
+            <dd>{generalInfo.name}</dd>
+          </div>
         )}
         {isEditing ? (
           <CustomInput
@@ -42,7 +45,10 @@ export default function Personal() {
             onChange={handleChange}
           />
         ) : (
-          <span>Email: {generalInfo.email}</span>
+          <div>
+            <dt>Email: </dt>
+            <dd>{generalInfo.email}</dd>
+          </div>
         )}
         {isEditing ? (
           <CustomInput
@@ -54,10 +60,13 @@ export default function Personal() {
             onChange={handleChange}
           />
         ) : (
-          <span>Phone: {generalInfo.phone}</span>
+          <div>
+            <dt>Phone: </dt>
+            <dd>{generalInfo.phone}</dd>
+          </div>
         )}
-        <EditSubmitButton isEditing={isEditing} onClick={handleClick} />
-      </fieldset>
+      </dl>
+      <EditSubmitButton isEditing={isEditing} onClick={handleClick} />
     </div>
   );
 }

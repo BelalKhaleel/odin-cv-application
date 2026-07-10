@@ -1,3 +1,4 @@
 button {
-  max-width: 100px;
+  max-width: fit-content;
+  padding: 5px 15px;
 }
