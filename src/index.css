@@ -222,6 +222,11 @@ summary {
 	display: list-item;
 }
 
+#root {
+	max-width: 1280px;
+	margin: 0 auto;
+}
+
 dl div {
 	display: flex;
 	gap: 0.5rem;

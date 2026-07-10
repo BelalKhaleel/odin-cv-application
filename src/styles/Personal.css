@@ -1,8 +1,3 @@
-.wrapper {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
 .personal-details {
   display: flex;
   flex-direction: column;

@@ -18,7 +18,7 @@ export default function Personal() {
   const handleClick = () => setIsEditing(!isEditing);
 
   return (
-    <div className="wrapper">
+    <div>
       <h2>Personal Information</h2>
       <dl className="personal-details">
         {isEditing ? (

@@ -28,7 +28,7 @@ export default function Experience() {
   const handleClick = () => setIsEditing(!isEditing);
 
   return (
-    <div className="wrapper">
+    <div>
       <h2>Experience</h2>
       <dl className="experience">
         {experience.map((exp) => (
