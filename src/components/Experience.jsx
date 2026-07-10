@@ -57,105 +57,107 @@ export default function Experience() {
   return (
     <section className="experience">
       <h2>Experience</h2>
-        {experience.map((exp) => (
-          <div className="field" key={exp.id}>
-            {isEditing ? (
-              <>
-                <DeleteButton onClick={() => handleDelete(exp.id)} />
-                <CustomInput
-                  label="Company:"
-                  id="company"
-                  name="company"
-                  value={exp.company}
+      {experience.map((exp) => (
+        <div className="field" key={exp.id}>
+          {isEditing ? (
+            <>
+              <DeleteButton onClick={() => handleDelete(exp.id)} />
+              <CustomInput
+                label="Company:"
+                id="company"
+                name="company"
+                value={exp.company}
+                onChange={(e) =>
+                  handleChange(exp.id, e.target.name, e.target.value)
+                }
+              />
+              <CustomInput
+                label="Position:"
+                id="position"
+                name="position"
+                value={exp.position}
+                onChange={(e) =>
+                  handleChange(exp.id, e.target.name, e.target.value)
+                }
+              />
+              <div>
+                <label htmlFor="main_responsibilities">
+                  Main responsibilities:{" "}
+                </label>
+                <textarea
+                  id="main_responsibilities"
+                  name="main_responsibilities"
+                  rows="5"
+                  cols="40"
+                  value={exp.main_responsibilities}
                   onChange={(e) =>
                     handleChange(exp.id, e.target.name, e.target.value)
                   }
-                />
-                <CustomInput
-                  label="Position:"
-                  id="position"
-                  name="position"
-                  value={exp.position}
-                  onChange={(e) =>
-                    handleChange(exp.id, e.target.name, e.target.value)
-                  }
-                />
-                <div>
-                  <label htmlFor="main_responsibilities">
-                    Main responsibilities:{" "}
-                  </label>
-                  <textarea
-                    id="main_responsibilities"
-                    name="main_responsibilities"
-                    value={exp.main_responsibilities}
-                    onChange={(e) =>
-                      handleChange(exp.id, e.target.name, e.target.value)
-                    }
-                  ></textarea>
-                </div>
-                <CustomInput
-                  label="Start date:"
-                  id="start_date"
-                  name="start_date"
-                  value={exp.start_date}
-                  type="tel"
-                  onChange={(e) =>
-                    handleChange(exp.id, e.target.name, e.target.value)
-                  }
-                />
-                <CustomInput
-                  label="End date:"
-                  id="end_date"
-                  name="end_date"
-                  value={exp.end_date}
-                  type="tel"
-                  onChange={(e) =>
-                    handleChange(exp.id, e.target.name, e.target.value)
-                  }
-                />
-              </>
-            ) : (
-              <dl>
-                <div>
-                  <dt>Company: </dt>
-                  <dd>{exp.company}</dd>
-                </div>
-                <div>
-                  <dt>Position: </dt>
-                  <dd>{exp.position}</dd>
-                </div>
-                <div>
-                  <dt
-                    style={{
-                      minWidth: "fit-content",
-                    }}
-                  >
-                    Main responsibilities:{" "}
-                  </dt>
-                  <dd
-                    style={{
-                      whiteSpace: "pre-wrap",
-                    }}
-                  >
-                    {exp.main_responsibilities}
-                  </dd>
-                </div>
-                <div>
-                  <dt>Start date: </dt>
-                  <dd>{exp.start_date}</dd>
-                </div>
-                <div>
-                  <dt>End date: </dt>
-                  <dd>{exp.end_date}</dd>
-                </div>
-              </dl>
-            )}
-          </div>
-        ))}
-        <div className="button-container">
-          <EditSubmitButton isEditing={isEditing} onClick={handleClick} />
-          <AddButton isEditing={isEditing} onClick={handleAddBtnClick} />
+                ></textarea>
+              </div>
+              <CustomInput
+                label="Start date:"
+                id="start_date"
+                name="start_date"
+                value={exp.start_date}
+                type="tel"
+                onChange={(e) =>
+                  handleChange(exp.id, e.target.name, e.target.value)
+                }
+              />
+              <CustomInput
+                label="End date:"
+                id="end_date"
+                name="end_date"
+                value={exp.end_date}
+                type="tel"
+                onChange={(e) =>
+                  handleChange(exp.id, e.target.name, e.target.value)
+                }
+              />
+            </>
+          ) : (
+            <dl>
+              <div>
+                <dt>Company: </dt>
+                <dd>{exp.company}</dd>
+              </div>
+              <div>
+                <dt>Position: </dt>
+                <dd>{exp.position}</dd>
+              </div>
+              <div>
+                <dt
+                  style={{
+                    minWidth: "fit-content",
+                  }}
+                >
+                  Main responsibilities:{" "}
+                </dt>
+                <dd
+                  style={{
+                    whiteSpace: "pre-wrap",
+                  }}
+                >
+                  {exp.main_responsibilities}
+                </dd>
+              </div>
+              <div>
+                <dt>Start date: </dt>
+                <dd>{exp.start_date}</dd>
+              </div>
+              <div>
+                <dt>End date: </dt>
+                <dd>{exp.end_date}</dd>
+              </div>
+            </dl>
+          )}
         </div>
+      ))}
+      <div className="button-container">
+        <EditSubmitButton isEditing={isEditing} onClick={handleClick} />
+        <AddButton isEditing={isEditing} onClick={handleAddBtnClick} />
+      </div>
     </section>
   );
 }
