@@ -1,0 +1,12 @@
+.delete-btn {
+  all: unset;
+  cursor: pointer;
+}
+
+svg {
+  width: 2rem;
+}
+
+svg:hover {
+  fill: red;
+}

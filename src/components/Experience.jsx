@@ -3,6 +3,7 @@ import { useState } from "react";
 import CustomInput from "./CustomInput";
 import EditSubmitButton from "./EditSubmitButton";
 import AddButton from "./AddButton";
+import DeleteButton from "./DeleteButton";
 
 let nextId = 2;
 
@@ -13,7 +14,8 @@ export default function Experience() {
       id: 1,
       company: "Creoshift",
       position: "Associate Backend Developer",
-      main_responsibilities: `• Assisted in designing, developing, and deploying scalable, secure backend components and APIs using  Laravel.
+      main_responsibilities: 
+`• Assisted in designing, developing, and deploying scalable, secure backend components and APIs using  Laravel.
 
 • Collaborated with senior developers to gather requirements, contribute to new features, and support the implementation of robust digital solutions.
 
@@ -48,15 +50,18 @@ export default function Experience() {
       },
     ]);
   };
+  const handleDelete = (id) => {
+    setExperience(experience.filter((exp) => exp.id !== id));
+  };
 
   return (
-    <div>
+    <section className="experience">
       <h2>Experience</h2>
-      <div className="experience">
         {experience.map((exp) => (
           <div className="field" key={exp.id}>
             {isEditing ? (
               <>
+                <DeleteButton onClick={() => handleDelete(exp.id)} />
                 <CustomInput
                   label="Company:"
                   id="company"
@@ -151,7 +156,6 @@ export default function Experience() {
           <EditSubmitButton isEditing={isEditing} onClick={handleClick} />
           <AddButton isEditing={isEditing} onClick={handleAddBtnClick} />
         </div>
-      </div>
-    </div>
+    </section>
   );
 }

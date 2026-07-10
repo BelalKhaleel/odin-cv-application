@@ -18,9 +18,8 @@ export default function Personal() {
   const handleClick = () => setIsEditing(!isEditing);
 
   return (
-    <div>
+    <section className="personal-info">
       <h2>Personal Information</h2>
-      <div className="personal-details">
         {isEditing ? (
           <>
             <CustomInput
@@ -63,8 +62,7 @@ export default function Personal() {
             </div>
           </dl>
         )}
-      </div>
       <EditSubmitButton isEditing={isEditing} onClick={handleClick} />
-    </div>
+    </section>
   );
 }

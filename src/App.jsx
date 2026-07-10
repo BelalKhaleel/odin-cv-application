@@ -8,9 +8,11 @@ function App() {
   return (
     <>
       <h1>CV</h1>
-      <Personal />
-      <Education />
-      <Experience />
+      <div className="wrapper">
+        <Personal />
+        <Education />
+        <Experience />
+      </div>
     </>
   )
 }
